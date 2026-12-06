@@ -7,7 +7,7 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
-public record NewStmt(String varName, IExp exp) implements IStmt {               // S11
+public record NewStmt(String varName, IExp exp) implements IStmt {
     @Override
     public PrgState execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();

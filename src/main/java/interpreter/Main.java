@@ -13,7 +13,8 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        List<IStmt> programs = List.of(
+            System.out.println("or: ");
+                List<IStmt> programs = List.of(
                 Examples.ex1(),
                 Examples.ex2(),
                 Examples.ex3(),
