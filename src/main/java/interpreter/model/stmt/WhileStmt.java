@@ -6,11 +6,12 @@ import interpreter.exceptions.StatementException;
 import interpreter.model.exp.IExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
+import java.util.Optional;
 
 public record WhileStmt(IExp cond, IStmt body) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
 
         IValue val = cond.eval(state.getSymTable(), state.getHeap());
 
@@ -23,7 +24,7 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt {
             state.getExeStack().push(body);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
