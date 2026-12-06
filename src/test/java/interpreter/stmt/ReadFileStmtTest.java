@@ -20,6 +20,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -57,7 +58,9 @@ public class ReadFileStmtTest {
         new OpenRFileStmt(file).execute(state);
         ReadFileStmt s = new ReadFileStmt(file, "x");
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertEquals(new IntValue(7), state.getSymTable().lookup("x"));
 
         s.execute(state);

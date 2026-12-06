@@ -18,6 +18,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class IfStmtTest {
@@ -29,7 +31,9 @@ public class IfStmtTest {
         PrgState state = PrgState.of(s);
         state.getExeStack().pop();
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertSame(thenS, state.getExeStack().pop());
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(0, state.getOut().size());

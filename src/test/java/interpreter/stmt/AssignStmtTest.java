@@ -15,6 +15,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AssignStmtTest {
@@ -25,7 +27,9 @@ public class AssignStmtTest {
         state.getExeStack().pop();
         state.getSymTable().put("x", new IntValue(0));
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertEquals(new IntValue(5), state.getSymTable().lookup("x"));
     }
 

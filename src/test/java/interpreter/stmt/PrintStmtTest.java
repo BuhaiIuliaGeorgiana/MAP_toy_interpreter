@@ -14,6 +14,8 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PrintStmtTest {
@@ -23,7 +25,9 @@ public class PrintStmtTest {
         PrgState state = PrgState.of(s);
         state.getExeStack().pop();
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertEquals(new IntValue(5), state.getOut().get(0));
         assertEquals(1, state.getOut().size());
     }

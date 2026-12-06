@@ -9,6 +9,8 @@ import interpreter.model.stmt.NopStmt;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class NopStmtTest {
@@ -19,7 +21,9 @@ public class NopStmtTest {
         state.getSymTable().put("x", new IntValue(5));
         state.getOut().add(new IntValue(2));
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertEquals(new IntValue(5), state.getSymTable().lookup("x"));
         assertEquals(new IntValue(2), state.getOut().get(0));
         assertEquals(1, state.getOut().size());

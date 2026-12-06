@@ -17,6 +17,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -52,7 +53,9 @@ public class OpenRFileStmtTest {
     void testOpenFile() throws MyException {
         OpenRFileStmt s = new OpenRFileStmt(file);
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertTrue(state.getFileTable().isDefined(fileName));
     }
 

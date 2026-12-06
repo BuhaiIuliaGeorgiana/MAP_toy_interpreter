@@ -6,6 +6,7 @@ import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.exp.VarExp;
+import interpreter.model.stmt.AssignStmt;
 import interpreter.model.stmt.CloseRFileStmt;
 import interpreter.model.stmt.NopStmt;
 import interpreter.model.stmt.OpenRFileStmt;
@@ -21,6 +22,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -57,7 +59,9 @@ public class CloseRFileStmtTest {
         new OpenRFileStmt(file).execute(state);
         CloseRFileStmt s = new CloseRFileStmt(file);
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertFalse(state.getFileTable().isDefined(fileName));
     }
 

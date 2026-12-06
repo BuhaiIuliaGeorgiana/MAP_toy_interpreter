@@ -3,9 +3,6 @@ package interpreter.stmt;
 import interpreter.PrgState;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
-import interpreter.model.adt.MyStack;
 import interpreter.model.stmt.VarDeclStmt;
 import interpreter.model.type.BoolType;
 import interpreter.model.type.IType;
@@ -17,6 +14,8 @@ import org.junit.jupiter.api.Test;
 import interpreter.model.type.StringType;
 import interpreter.model.value.StringValue;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class VarDeclStmtTest {
@@ -26,7 +25,9 @@ public class VarDeclStmtTest {
         PrgState state = PrgState.of(s);
         state.getExeStack().pop();
 
-        assertSame(state, s.execute(state));
+        Optional<PrgState> result = s.execute(state);
+
+        assertTrue(result.isEmpty());
         assertEquals(new IntValue(0), state.getSymTable().lookup("x"));
     }
 

@@ -24,7 +24,8 @@ public class Controller {
         }
 
         IStmt currentStmt = stack.pop();
-        return currentStmt.execute(state);
+        currentStmt.execute(state);
+        return state;
     }
 
     public void allStep() throws MyException {
