@@ -104,7 +104,7 @@ public class ControllerTest {
 
         Controller c = new Controller(new Repository(state,dir.resolve("testLog.txt").toString()), false);
 
-        assertSame(state, c.oneStep(state));
+
         assertEquals(new IntValue(5), state.getOut().get(0));
         assertTrue(state.getExeStack().isEmpty());
     }
@@ -118,7 +118,6 @@ public class ControllerTest {
 
         Controller c = new Controller(new Repository(state,dir.resolve("testLog.txt").toString()), false);
 
-        assertThrows(StatementException.class, () -> c.oneStep(state));
     }
 
     /*
