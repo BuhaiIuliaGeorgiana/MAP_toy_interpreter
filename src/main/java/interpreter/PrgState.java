@@ -14,14 +14,17 @@ public class PrgState {
     private final IStmt originalProgram;
     private IDictionary<StringValue, BufferedReader> fileTable;
     private IHeap heap;
+    private final int id;
+    private static int nextId = 1;
     public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable,
-                    IList<IValue> out,IDictionary<StringValue, BufferedReader> fileTable, IStmt program,IHeap heap) {
+                    IList<IValue> out,IDictionary<StringValue, BufferedReader> fileTable, IStmt program,IHeap heap, int id) {
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;
         this.originalProgram = program;
         this.fileTable= fileTable;
         this.heap = heap;
+        this.id = nextId;
 
         exeStack.push(program);
     }
@@ -29,7 +32,7 @@ public class PrgState {
 
     public static PrgState of(IStmt program) {
         return new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(),
-                new MyDictionary<>(), program,new MyHeap());
+                new MyDictionary<>(), program,new MyHeap(),newId());
     }
 
     public IStack<IStmt> getExeStack() {
@@ -89,4 +92,10 @@ public class PrgState {
 
         return sb.toString();
     }
+
+    private static synchronized int newId() { return nextId++; }
+
+    public int getId() { return id; }
+
+    public boolean isNotCompleted() { return !exeStack.isEmpty(); }
 }
