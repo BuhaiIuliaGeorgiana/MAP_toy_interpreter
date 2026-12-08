@@ -57,7 +57,7 @@ public class RepositoryTest {
                 .filter(line -> line.equals("ExeStack:"))
                 .count();
 
-        assertEquals(4, count);
+        assertEquals(2, count);
     }
 
     @Test

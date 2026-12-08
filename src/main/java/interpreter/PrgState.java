@@ -82,9 +82,6 @@ public class PrgState {
         var sb = new StringBuilder();
 
         sb.append("Id: ").append(id).append('\n');
-
-        sb.append("ExeStack:\n");
-
         sb.append("ExeStack:\n");
         exeStack.toList().forEach(s -> sb.append(s).append('\n'));
         sb.append("SymTable:\n");
@@ -119,8 +116,4 @@ public class PrgState {
         return current.execute(this);
     }
 
-    public PrgState oneStep(PrgState state) throws MyException {
-        state.oneStep();
-        return state;
-    }
 }

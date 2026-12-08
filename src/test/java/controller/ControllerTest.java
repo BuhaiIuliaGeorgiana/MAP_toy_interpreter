@@ -93,7 +93,7 @@ public class ControllerTest {
                 .count();
 
         // Initial state + CompStmt + first print + second print
-        assertEquals(14, count);
+        assertEquals(7, count);
     }
 
 
