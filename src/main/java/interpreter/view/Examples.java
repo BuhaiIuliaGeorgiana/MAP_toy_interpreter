@@ -5,8 +5,10 @@ import interpreter.model.stmt.*;
 import interpreter.model.type.*;
 import interpreter.model.value.*;
 import interpreter.model.exp.*;
+import interpreter.model.stmt.ForkStmt;
 
 public class Examples {
+
 
     // int a,int b, bool c, a = 1, b = 2,  c = a!=b;print c
 
@@ -277,6 +279,40 @@ public class Examples {
                                         )
                                 ),
                                 new PrintStmt(new VarExp("v"))
+                        )
+                )
+        );
+    }
+
+    public static IStmt ex11() {
+
+        IStmt forkBody = new CompStmt(
+                new WriteHeapStmt("a", new ValueExp(new IntValue(30))),
+                new CompStmt(
+                        new AssignStmt("v", new ValueExp(new IntValue(32))),
+                        new CompStmt(
+                                new PrintStmt(new VarExp("v")),
+                                new PrintStmt(new ReadHeapExp(new VarExp("a")))
+                        )
+                )
+        );
+
+        return new CompStmt(
+                new VarDeclStmt("v", new IntType()),
+                new CompStmt(
+                        new VarDeclStmt("a", new RefType(new IntType())),
+                        new CompStmt(
+                                new AssignStmt("v", new ValueExp(new IntValue(10))),
+                                new CompStmt(
+                                        new NewStmt("a", new ValueExp(new IntValue(22))),
+                                        new CompStmt(
+                                                new ForkStmt(forkBody),
+                                                new CompStmt(
+                                                        new PrintStmt(new VarExp("v")),
+                                                        new PrintStmt(new ReadHeapExp(new VarExp("a")))
+                                                )
+                                        )
+                                )
                         )
                 )
         );

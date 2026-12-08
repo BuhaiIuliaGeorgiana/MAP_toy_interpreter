@@ -58,7 +58,11 @@ public class Controller {
         }
         prgList.addAll(newPrgList);                                 // the new threads
 
-        for (PrgState prg : prgList) repo.logPrgStateExec(prg);     // after the step
+        for (PrgState prg : prgList) {
+            repo.logPrgStateExec(prg);
+            display(prg);
+        }
+
         repo.setPrgList(prgList);
     }
 
@@ -85,5 +89,6 @@ public class Controller {
         IHeap heap = prgList.getFirst().getHeap();           // shared by all threads
         heap.setContent(safeGarbageCollector(roots, heap.getContent()));
     }
+
 
 }

@@ -1264,3 +1264,67 @@ Out:
 FileTable:
 Heap:
 
+Id: 1
+ExeStack:
+print(5)
+SymTable:
+Out:
+FileTable:
+Heap:
+
+Id: 1
+ExeStack:
+SymTable:
+Out:
+5
+FileTable:
+Heap:
+
+Id: 2
+ExeStack:
+print(5)
+SymTable:
+Out:
+FileTable:
+Heap:
+
+Id: 2
+ExeStack:
+SymTable:
+Out:
+5
+FileTable:
+Heap:
+
+Id: 15
+ExeStack:
+print(5)
+SymTable:
+Out:
+FileTable:
+Heap:
+
+Id: 15
+ExeStack:
+SymTable:
+Out:
+5
+FileTable:
+Heap:
+
+Id: 16
+ExeStack:
+print(5)
+SymTable:
+Out:
+FileTable:
+Heap:
+
+Id: 16
+ExeStack:
+SymTable:
+Out:
+5
+FileTable:
+Heap:
+

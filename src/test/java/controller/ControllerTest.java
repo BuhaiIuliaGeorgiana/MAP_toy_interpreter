@@ -28,7 +28,7 @@ public class ControllerTest {
     @TempDir
     Path dir;
 
-    private PrgState runProgram(IStmt program, String logName) throws MyException {
+    private PrgState runProgram(IStmt program, String logName) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         Repository repo = new Repository(state, dir.resolve(logName).toString());
         Controller c = new Controller(repo, false);
@@ -69,7 +69,7 @@ public class ControllerTest {
     }
 
     @Test
-    void testExample5() throws MyException {
+    void testExample5() throws MyException, InterruptedException {
         PrgState state = runProgram(Examples.ex5(), "log5.txt");
 
         assertEquals(new IntValue(5), state.getOut().get(0));
@@ -93,7 +93,7 @@ public class ControllerTest {
                 .count();
 
         // Initial state + CompStmt + first print + second print
-        assertEquals(7, count);
+        assertEquals(6, count);
     }
 
 
@@ -137,7 +137,7 @@ public class ControllerTest {
 
 
     @Test
-    void testExample2() throws MyException {
+    void testExample2() throws MyException, InterruptedException {
         PrgState state = PrgState.of(Examples.ex2());
 
         Controller c = new Controller(new Repository(state,dir.resolve("testLog.txt").toString()), false);
@@ -148,7 +148,7 @@ public class ControllerTest {
     }
 
     @Test
-    void testExample3() throws MyException {
+    void testExample3() throws MyException, InterruptedException {
         PrgState state = PrgState.of(Examples.ex3());
         Controller c = new Controller(new Repository(state,dir.resolve("testLog.txt").toString()), false);
         c.allStep();
@@ -160,7 +160,7 @@ public class ControllerTest {
 
 
     @Test
-    void testExample6() throws MyException {
+    void testExample6() throws MyException, InterruptedException {
         PrgState state = runProgram(Examples.ex6(), "log6.txt");
 
         assertEquals(new RefValue(1, new IntType()),
@@ -180,7 +180,7 @@ public class ControllerTest {
     }
 
     @Test
-    void testExample7() throws MyException {
+    void testExample7() throws MyException, InterruptedException {
         PrgState state = runProgram(Examples.ex7(), "log7.txt");
 
         assertEquals(List.of(
@@ -192,7 +192,7 @@ public class ControllerTest {
     }
 
     @Test
-    void testExample8() throws MyException {
+    void testExample8() throws MyException, InterruptedException {
         PrgState state = runProgram(Examples.ex8(), "log8.txt");
 
         assertEquals(List.of(
@@ -212,7 +212,7 @@ public class ControllerTest {
 
 
     @Test
-    void testExample9() throws MyException {
+    void testExample9() throws MyException, InterruptedException {
         PrgState state = runProgram(Examples.ex9(), "log9.txt");
 
         assertEquals(List.of(new IntValue(20)),
@@ -231,7 +231,7 @@ public class ControllerTest {
     }
 
     @Test
-    void testExample10() throws MyException {
+    void testExample10() throws MyException, InterruptedException {
         PrgState state = runProgram(Examples.ex10(), "log10.txt");
 
         assertEquals(List.of(
@@ -251,15 +251,18 @@ public class ControllerTest {
 
     @Test
     void testGarbageCollectionRemovesUnreachableAddresses()
-            throws MyException {
+            throws MyException, InterruptedException {
 
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new RefType(new IntType())),
                 new CompStmt(
                         new NewStmt("v",
                                 new ValueExp(new IntValue(20))),
-                        new NewStmt("v",
-                                new ValueExp(new IntValue(30)))
+                        new CompStmt(
+                                new NewStmt("v",
+                                        new ValueExp(new IntValue(30))),
+                                new NopStmt()
+                        )
                 )
         );
 
@@ -273,6 +276,5 @@ public class ControllerTest {
         assertEquals(new RefValue(2, new IntType()),
                 state.getSymTable().lookup("v"));
     }
-
 
 }

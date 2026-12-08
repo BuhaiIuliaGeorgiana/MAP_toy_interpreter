@@ -68,9 +68,11 @@ public class View {
 
         try {
             controller.allStep();
-            System.out.println("Final output: " + state.getOut());
         } catch (MyException e) {
             System.out.println("Error: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("Execution interrupted.");
         }
     }
 }
