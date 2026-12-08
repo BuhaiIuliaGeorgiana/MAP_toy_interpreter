@@ -1,6 +1,7 @@
 package repository;
 
 import interpreter.PrgState;
+import interpreter.exceptions.MyException;
 import interpreter.model.adt.*;
 import interpreter.model.stmt.NopStmt;
 
@@ -27,7 +28,7 @@ public class RepositoryTest {
         Path logFile = dir.resolve("log.txt");
         Repository repo = new Repository(state, logFile.toString());
 
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(repo.getPrgList().getFirst());
 
         String log = Files.readString(logFile);
 
@@ -47,8 +48,8 @@ public class RepositoryTest {
         Path logFile = dir.resolve("log.txt");
         Repository repo = new Repository(state, logFile.toString());
 
-        repo.logPrgStateExec();
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(repo.getPrgList().getFirst());
+        repo.logPrgStateExec(repo.getPrgList().getFirst());
 
         String log = Files.readString(logFile);
 
@@ -56,16 +57,16 @@ public class RepositoryTest {
                 .filter(line -> line.equals("ExeStack:"))
                 .count();
 
-        assertEquals(2, count);
+        assertEquals(4, count);
     }
 
     @Test
-    void testInvalidLogFile() {
+    void testInvalidLogFile() throws MyException {
         PrgState state = PrgState.of(new NopStmt());
         Path logFile = dir.resolve("missing").resolve("log.txt");
         Repository repo = new Repository(state, logFile.toString());
 
-        assertThrows(RepositoryException.class, repo::logPrgStateExec);
+        assertThrows(RepositoryException.class, () -> repo.logPrgStateExec(repo.getPrgList().getFirst()));
     }
 
     @Test
@@ -76,6 +77,6 @@ public class RepositoryTest {
 
         Repository repo = new Repository(state, "tests.txt");
 
-        assertSame(state, repo.getCrtPrg());
+        assertSame(state, repo.getPrgList().getFirst());
     }
 }

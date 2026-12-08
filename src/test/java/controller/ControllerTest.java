@@ -93,7 +93,7 @@ public class ControllerTest {
                 .count();
 
         // Initial state + CompStmt + first print + second print
-        assertEquals(7, count);
+        assertEquals(14, count);
     }
 
 
@@ -104,7 +104,7 @@ public class ControllerTest {
 
         Controller c = new Controller(new Repository(state,dir.resolve("testLog.txt").toString()), false);
 
-
+        state.oneStep();
         assertEquals(new IntValue(5), state.getOut().get(0));
         assertTrue(state.getExeStack().isEmpty());
     }

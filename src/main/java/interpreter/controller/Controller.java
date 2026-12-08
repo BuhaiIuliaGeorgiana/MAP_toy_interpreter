@@ -19,15 +19,15 @@ public class Controller {
 
 
     public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
+        PrgState prg = repo.getPrgList().getFirst();
 
-        repo.logPrgStateExec();
+        repo.logPrgStateExec(prg);
         display(prg);
 
         while (!prg.getExeStack().isEmpty()) {
             prg.oneStep();
 
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
 
             prg.getHeap().setContent(
                     GarbageCollector.safeGarbageCollector(
@@ -38,7 +38,7 @@ public class Controller {
                     )
             );
 
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(prg);
 
             display(prg);
         }

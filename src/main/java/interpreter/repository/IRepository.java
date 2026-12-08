@@ -3,7 +3,10 @@ package interpreter.repository;
 import interpreter.PrgState;
 import interpreter.exceptions.MyException;
 
+import java.util.List;
+
 public interface IRepository {
-    public PrgState getCrtPrg();
-    void logPrgStateExec() throws MyException;
+    List<PrgState> getPrgList();
+    void setPrgList(List<PrgState> prgList);
+    void logPrgStateExec(PrgState state) throws MyException;
 }
